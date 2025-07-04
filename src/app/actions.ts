@@ -1,6 +1,5 @@
 'use server';
 
-import { analyzeInquiry } from '@/ai/flows/analyze-inquiry';
 import { contactSchema, type ContactFormValues, type State } from '@/lib/definitions';
 import { Resend } from 'resend';
 
@@ -17,7 +16,6 @@ export async function handleInquiry(data: ContactFormValues): Promise<State> {
   
   try {
     const { name, email, message } = validatedFields.data;
-    const analysis = await analyzeInquiry({ inquiryText: message });
     
     // --- Uncomment the code below and set environment variables to enable email notifications ---
     // if (process.env.RESEND_API_KEY && process.env.RESEND_TO_EMAIL && process.env.RESEND_FROM_EMAIL) {
@@ -36,8 +34,7 @@ export async function handleInquiry(data: ContactFormValues): Promise<State> {
     
     return {
       status: 'success',
-      message: 'Thank you for your inquiry! Here are some AI-powered suggestions based on your message:',
-      suggestions: analysis.improvementSuggestions,
+      message: 'Thank you for your inquiry! We will get back to you shortly.',
     };
   } catch (error) {
     console.error('Error handling inquiry:', error);

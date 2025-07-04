@@ -15,7 +15,7 @@ import { Loader2 } from "lucide-react";
 import { contactSchema, type State, type ContactFormValues } from "@/lib/definitions";
 
 export function ContactForm() {
-  const [state, setState] = useState<State>({ status: 'idle', message: '' });
+  const [state, setState] = useState<State | null>(null);
   const [isAlertOpen, setAlertOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
@@ -94,26 +94,18 @@ export function ContactForm() {
           />
           <Button type="submit" disabled={isPending} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-lg py-6">
             {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-            {isPending ? "Analyzing..." : "Submit Inquiry"}
+            {isPending ? "Submitting..." : "Submit Inquiry"}
           </Button>
         </form>
       </Form>
       <AlertDialog open={isAlertOpen} onOpenChange={setAlertOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Inquiry Received!</AlertDialogTitle>
+            <AlertDialogTitle>Thank You!</AlertDialogTitle>
             <AlertDialogDescription>
-              {state.message}
+              {state?.message}
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <div className="text-sm space-y-2 max-h-60 overflow-y-auto pr-4">
-            {state.suggestions?.map((suggestion, index) => (
-              <div key={index} className="flex items-start">
-                <span className="mr-2 text-accent">&#10003;</span>
-                <p className="flex-1">{suggestion}</p>
-              </div>
-            ))}
-          </div>
           <AlertDialogFooter>
             <AlertDialogAction onClick={() => setAlertOpen(false)}>Close</AlertDialogAction>
           </AlertDialogFooter>

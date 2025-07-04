@@ -11,5 +11,4 @@ export type ContactFormValues = z.infer<typeof contactSchema>;
 export type State = {
   status: 'idle' | 'success' | 'error';
   message: string;
-  suggestions?: string[];
 }
