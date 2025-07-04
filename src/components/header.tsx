@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MartianRoverIcon } from "@/components/icons";
 import { Button } from "./ui/button";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Header() {
   return (
@@ -21,9 +22,12 @@ export function Header() {
             Websites
           </Link>
         </nav>
-        <Button asChild>
-            <Link href="#contact">Contact Us</Link>
-        </Button>
+        <div className="flex items-center gap-4">
+          <ThemeToggle />
+          <Button asChild>
+              <Link href="#contact">Contact Us</Link>
+          </Button>
+        </div>
       </div>
     </header>
   );
