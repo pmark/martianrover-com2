@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 const websites = [
   {
     name: "tr3k.com",
-    description: "A platform for trekking enthusiasts and adventurers.",
+    description: "Instant mind maps",
     link: "https://tr3k.com",
   },
   {
