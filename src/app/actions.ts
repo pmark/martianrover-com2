@@ -1,22 +1,8 @@
 'use server';
 
-import { z } from 'zod';
 import { analyzeInquiry } from '@/ai/flows/analyze-inquiry';
+import { contactSchema, type ContactFormValues, type State } from '@/lib/definitions';
 // import { Resend } from 'resend';
-
-export const contactSchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Invalid email address."),
-  message: z.string().trim().min(10, "Message must be at least 10 characters."),
-});
-
-type ContactFormValues = z.infer<typeof contactSchema>;
-
-export type State = {
-  status: 'idle' | 'success' | 'error';
-  message: string;
-  suggestions?: string[];
-}
 
 export async function handleInquiry(data: ContactFormValues): Promise<State> {
   const validatedFields = contactSchema.safeParse(data);

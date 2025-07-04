@@ -3,9 +3,8 @@
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { z } from "zod";
 
-import { handleInquiry, contactSchema, type State } from "@/app/actions";
+import { handleInquiry } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Loader2 } from "lucide-react";
+import { contactSchema, type State, type ContactFormValues } from "@/lib/definitions";
 
 export function ContactForm() {
   const [state, setState] = useState<State>({ status: 'idle', message: '' });
@@ -20,7 +20,7 @@ export function ContactForm() {
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
 
-  const form = useForm<z.infer<typeof contactSchema>>({
+  const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
       name: "",
@@ -29,7 +29,7 @@ export function ContactForm() {
     },
   });
 
-  const onSubmit = (values: z.infer<typeof contactSchema>) => {
+  const onSubmit = (values: ContactFormValues) => {
     startTransition(async () => {
       const result = await handleInquiry(values);
       setState(result);
