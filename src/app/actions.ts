@@ -2,7 +2,7 @@
 
 import { analyzeInquiry } from '@/ai/flows/analyze-inquiry';
 import { contactSchema, type ContactFormValues, type State } from '@/lib/definitions';
-// import { Resend } from 'resend';
+import { Resend } from 'resend';
 
 export async function handleInquiry(data: ContactFormValues): Promise<State> {
   const validatedFields = contactSchema.safeParse(data);
@@ -19,13 +19,14 @@ export async function handleInquiry(data: ContactFormValues): Promise<State> {
     const { name, email, message } = validatedFields.data;
     const analysis = await analyzeInquiry({ inquiryText: message });
     
-    // --- Uncomment the code below to enable email notifications ---
-    // if (process.env.RESEND_API_KEY) {
+    // --- Uncomment the code below and set environment variables to enable email notifications ---
+    // if (process.env.RESEND_API_KEY && process.env.RESEND_TO_EMAIL && process.env.RESEND_FROM_EMAIL) {
     //   const resend = new Resend(process.env.RESEND_API_KEY);
     //   await resend.emails.send({
-    //     from: 'onboarding@resend.dev', // Replace with your sending email
-    //     to: 'your-email@example.com', // Replace with your destination email
+    //     from: process.env.RESEND_FROM_EMAIL,
+    //     to: process.env.RESEND_TO_EMAIL,
     //     subject: 'New Inquiry from MartianRover Site',
+    //     reply_to: email, // Set the sender's email as the reply-to address
     //     html: `<p><strong>Name:</strong> ${name}</p>
     //            <p><strong>Email:</strong> ${email}</p>
     //            <p><strong>Message:</strong></p>
