@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useEffect, useRef, useState, useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { handleInquiry, type State } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -23,7 +23,7 @@ function SubmitButton() {
 
 export function ContactForm() {
   const initialState: State = { status: 'idle', message: '' };
-  const [state, formAction] = useFormState(handleInquiry, initialState);
+  const [state, formAction] = useActionState(handleInquiry, initialState);
   const [isAlertOpen, setAlertOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const { toast } = useToast();
