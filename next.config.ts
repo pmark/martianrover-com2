@@ -2,8 +2,16 @@ import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
   async rewrites() {
-    // Serve the static MIDI Opener support page from public/midi-opener/index.html.
-    return [{ source: '/midi-opener', destination: '/midi-opener/index.html' }];
+    // Stopgap: serve static copies of the Firebase Studio pages until the Astro site launches.
+    return {
+      beforeFiles: [
+        { source: '/', destination: '/legacy/home.html' },
+        { source: '/midi-opener', destination: '/legacy/midi-opener.html' },
+        { source: '/choreoloop', destination: '/legacy/choreoloop.html' },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   /* config options here */
   typescript: {
