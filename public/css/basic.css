@@ -1,0 +1,16 @@
+body {
+  color: #373d3f;
+  max-width: 800px;
+}
+
+h6 {
+  font-size: 115%;
+  text-align: center;
+  font-weight: 600;
+  margin-top: 48px;
+}
+
+ul,
+li {
+  margin-left: 8px;
+}
